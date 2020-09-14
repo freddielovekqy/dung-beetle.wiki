@@ -1,6 +1,8 @@
 ## 真实DOM和其解析流程
 
-浏览器渲染引擎工作流程都差不多，大致分为5步，**创建DOM树**——**创建StyleRules**——**创建Render树**——**布局Layout**——**绘制Painting**
+浏览器渲染引擎工作流程都差不多，大致分为5步，**创建DOM树**——**创建StyleRules**——**创建Render树**——**布局Layout**——**绘制Painting**。
+
+
 ![](https://upload-images.jianshu.io/upload_images/4345378-b7ccad3bc808783f.png?imageMogr2/auto-orient/strip|imageView2/2/w/624/format/webp)
 
  第一步，用HTML分析器，分析HTML元素，构建一颗DOM树(标记化和树构建)。
