@@ -139,6 +139,7 @@ setAttr (node, key, value) {
 - **文本修改**：节点文本内容变更
 ##### DOM树的遍历
 以深度优先的方式，遍历所有的树节点，比对所有树节点发生的变化，将所有的变化记录在patches中，一个节点允许有多个patch。
+![enter image description here](https://user-gold-cdn.xitu.io/2019/6/18/16b68b1c4fc4fe42?imageslim)
 
 ##### 更新DOM
 根据diff算法获取到变更的信息后，将patches更新到真实DOM浏览器视图上。
