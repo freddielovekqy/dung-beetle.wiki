@@ -140,8 +140,92 @@ setAttr (node, key, value) {
 ##### DOM树的遍历
 以深度优先的方式，遍历所有的树节点，比对所有树节点发生的变化，将所有的变化记录在patches中，一个节点允许有多个patch。
 ![enter image description here](https://user-gold-cdn.xitu.io/2019/6/18/16b68b1c4fc4fe42?imageslim)
-
+![enter image description here](https://user-gold-cdn.xitu.io/2019/7/23/16c1e0e2873e42b1?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+定义全局index记录节点发生的位置
+``` javascript
+let patch = patches[index]
+```
+场景1：同层老节点不存在
+``` javascript
+{ type: PATCH.INSERT, vNode: newNode }
+```
+场景2：同层新节点不存在
+``` javascript
+{ type: PATCH.REMOVE, vNode: null }
+```
+场景3：新老节点tag不一致
+``` javascript
+{ type: PATCH.REPLACE, vNode: newNode }
+```
+场景4：新老节点属性不一致
+``` javascript
+{ type: PATCH.PROPS, patches: propsPatch }
+```
+场景5：新老节点文本内容不一致
+``` javascript
+{ type: PATCH.VTEXT, vNode: newNode }
+```
+场景6：新老节点子节点顺序变化
+``` javascript
+{ type: PATCH.ORDER, moves: sortedSet.moves }
+```
+进行子节点的比对时，如果直接进行比对，在如下的场景中，会重复创建原先存在但是位置发生变化的节点。为了优化性能，对新老子节点列表进行重新排序，即有了`场景6`中的`ORDER`类型的patch
+![enter image description here](https://user-gold-cdn.xitu.io/2019/6/18/16b68b1cce7ff598?imageslim)
 ##### 更新DOM
-根据diff算法获取到变更的信息后，将patches更新到真实DOM浏览器视图上。
+根据前面diff算法获取到变更的信息后，将`patches`更新到真实DOM浏览器视图上。
+遍历真实DOM树，重组成数组对象形式
+``` javascript
+function domIndex(rootNode) {
+  const nodes = [rootNode]
+  const children = rootNode.childNodes
+  if (children.length) {
+    for (let child of children) {
+      if (child.nodeType === 1 || child.nodeType === 3) {
+        if (child.nodeType === 1) {
+          nodes.push(...domIndex(child))
+        } else if (child.nodeType === 3) {
+          nodes.push(child)
+        }
+      }
+    }
+  }
+  return nodes
+}
+```
+根据patch的index获取到原DOM，进行实际DOM操作
+``` javascript
+patches.forEach((patch, index) => {
+  patch && applyPatch(nodes[index], patch)
+})
 
+function patchOp(node, patch) {
+  const { type, vNode } = patch
+  const parentNode = node.parentNode
+  let newNode = null
+  switch (type) {
+    case PATCH.INSERT:
+      // 插入新节点
+      break
+    case PATCH.REMOVE:
+      // 删除旧新节点
+      break
+    case PATCH.REPLACE:
+      // 替换节点
+      break
+    case PATCH.ORDER:
+      // 子节点重新排序
+      break
+    case PATCH.VTEXT:
+      // 替换文本节点
+      break
+    case PATCH.PROPS:
+      // 更新节点属性
+      break
+    default:
+      break
+  }
+}
+
+```
 #### sanbbdom
+![enter image description here](https://user-gold-cdn.xitu.io/2019/6/18/16b68b1ce33ee04e?imageslim)
