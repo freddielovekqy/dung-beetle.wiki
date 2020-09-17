@@ -229,3 +229,9 @@ function patchOp(node, patch) {
 ```
 #### sanbbdom
 ![enter image description here](https://user-gold-cdn.xitu.io/2019/6/18/16b68b1ce33ee04e?imageslim)
+
+不生成`patches`，在比对的时候直接更新DOM
+
+![enter image description here](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/6a2bdffb0b4c4bccb2b2fc0e50c52f99~tplv-k3u1fbpfcp-zoom-1.image)
+## VUE的渲染
+![enter image description here](https://image.fundebug.com/2019-06-26-01.png)
